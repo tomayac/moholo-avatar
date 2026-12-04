@@ -1,0 +1,40 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Thomas Steiner
+  SPDX-License-Identifier: Apache-2.0
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moholo × Prompt API</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Moholo × Prompt API</h1>
+      <p>
+        A Moholo avatar whose brain is Chrome's built-in Prompt API, whose ears
+        are the Web Speech API, and whose voice is Kokoro, running on your
+        device.
+      </p>
+    </header>
+    <main>
+      <section id="stage" aria-label="Avatar"></section>
+      <aside>
+        <label>
+          Avatar
+          <select id="avatar"></select>
+        </label>
+        <label>
+          Persona
+          <textarea id="persona" rows="4"></textarea>
+        </label>
+        <button id="start" type="button">Start conversation</button>
+        <ul id="status"></ul>
+        <ol id="log" aria-live="polite"></ol>
+      </aside>
+    </main>
+  </body>
+</html>

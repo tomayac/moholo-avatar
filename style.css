@@ -1,0 +1,157 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Thomas Steiner
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f2;
+  --fg: #1d1d1b;
+  --muted: #6b6a66;
+  --panel: #ffffff;
+  --border: #dddbd5;
+  --accent: #2f5bd3;
+  --user: #e8eefc;
+  --avatar: #f0efeb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --fg: #ecebe7;
+    --muted: #9c9a94;
+    --panel: #1f1f1d;
+    --border: #34332f;
+    --accent: #7c9cf5;
+    --user: #22305a;
+    --avatar: #2a2a27;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+}
+
+header {
+  max-width: 1040px;
+  margin: 0 auto 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+@media (width < 760px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#stage {
+  min-height: 560px;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+textarea {
+  resize: vertical;
+  font-weight: 400;
+}
+
+button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#status {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+#log li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  max-width: 90%;
+}
+
+#log .user {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+#log .avatar {
+  align-self: flex-start;
+  background: var(--avatar);
+}
